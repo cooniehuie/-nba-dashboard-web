@@ -2932,16 +2932,16 @@ def show_table(name, allow_filters=True, key_suffix=""):
         if search:
             df=df[df.astype(str).apply(lambda col:col.str.contains(search,case=False,regex=False,na=False)).any(axis=1)]
         market=lookup(df,"Market","Stat")
-        side=lookup(df,"Model side")
+        side=lookup(df,"Model side","Direction")
         if market:
             opts=sorted(df[market].dropna().astype(str).unique())
             if len(opts)<=80:
                 selected=c2.multiselect("Market",opts,key="market_"+name+key_suffix)
                 if selected:df=df[df[market].astype(str).isin(selected)]
         if side:
-            opts=sorted(df[side].dropna().astype(str).unique())
-            selected=c3.multiselect("Model side",opts,key="side_"+name+key_suffix)
-            if selected:df=df[df[side].astype(str).isin(selected)]
+            normalized=df[side].astype(str).str.strip().str.lower()
+            choice=c3.selectbox("Over / Under",["All","Over","Under"],key="direction_filter_"+name+key_suffix)
+            if choice!="All":df=df[normalized==choice.lower()]
     if allow_filters and lookup(df,"Model side") and lookup(df,"Model projection"):
         df=historical_summary(df)
         hit1,hit2=st.columns([1,3])
