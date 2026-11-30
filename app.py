@@ -427,32 +427,61 @@ def save_daily_bankroll_snapshot(frame,game_date):
 
 
 def auto_archive_yesterday_bankroll():
-    """On admin visit, grade yesterday's saved picks and archive only complete results."""
+    """Backfill all available dated snapshots and archived workbooks on admin visit."""
     if not st.session_state.get("admin_authenticated"):
         return None
-    from datetime import timedelta
     from zoneinfo import ZoneInfo
-    yesterday=(datetime.now(ZoneInfo("America/Los_Angeles")).date()-timedelta(days=1)).isoformat()
+    import re
+    today=datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
+    token,repo=storage_settings()
+    if not token or not repo:return None
+    headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","User-Agent":"Huie-Degen-Center"}
+    def listing(path):
+        try:
+            req=urllib.request.Request("https://api.github.com/repos/"+repo+"/contents/"+path,headers=headers)
+            with urllib.request.urlopen(req,timeout=20) as response:
+                items=json.load(response)
+            return items if isinstance(items,list) else []
+        except Exception:return []
+    snapshots={}
+    archives={}
+    for item in listing(""):
+        m=re.fullmatch(r"bankroll_picks_(\d{4}-\d{2}-\d{2})\.json",str(item.get("name","")))
+        if m and m[1]<today:snapshots[m[1]]=item["path"]
+    for item in listing("history"):
+        m=re.fullmatch(r"(\d{8})_(\d{6})\.xlsx",str(item.get("name","")))
+        if not m:continue
+        stamp=datetime.strptime(m[1]+m[2],"%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
+        day=stamp.astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat()
+        if day<today and (day not in archives or stamp>archives[day][0]):
+            archives[day]=(stamp,item["path"])
     saved=saved_bankroll_results()
-    if yesterday in saved:
-        return yesterday
-    raw=github_file("bankroll_picks_"+yesterday+".json")
-    if not raw:
-        return None
-    snapshot=json.loads(raw.decode("utf-8"))
-    picks=pd.DataFrame(snapshot.get("picks",[]))
-    if picks.empty:
-        return None
-    rows=grade_bankroll_sheet(picks,yesterday)
-    if len(rows)!=len(picks) or any(row["Result"] not in ("Hit","Loss","DNP") for row in rows):
-        return None
-    # Re-read before writing to preserve other dates.
-    saved=saved_bankroll_results()
-    if yesterday not in saved:
-        saved[yesterday]={"picks":rows,"saved_at":datetime.now(timezone.utc).isoformat(),"source":"automatic yesterday snapshot"}
-        github_file("bankroll_verified_results.json",json.dumps(saved).encode("utf-8"))
-        saved_bankroll_results.clear()
-    return yesterday
+    updated=[]
+    for day in sorted(set(snapshots)|set(archives)):
+        if day in saved:continue
+        if day in VERIFIED_SAFE_LINE_HISTORY or any(r["Date"]==day for r in BANKROLL_HISTORY):continue
+        try:
+            if day in snapshots:
+                raw=github_file(snapshots[day])
+                picks=pd.DataFrame(json.loads(raw.decode("utf-8")).get("picks",[]))
+            else:
+                raw=github_file(archives[day][1])
+                books=load_workbook(raw)
+                name=next((n for n in books if "bankroll" in n.lower()),None)
+                if not name:continue
+                picks=clean_sheet(books[name])
+            if picks.empty:continue
+            rows=grade_bankroll_sheet(picks,day)
+            if len(rows)!=len(picks) or any(row["Result"] not in ("Hit","Loss","DNP") for row in rows):continue
+            saved_bankroll_results.clear()
+            current=saved_bankroll_results()
+            if day in current:continue
+            current[day]={"picks":rows,"saved_at":datetime.now(timezone.utc).isoformat(),"source":"dated snapshot or archived workbook backfill"}
+            github_file("bankroll_verified_results.json",json.dumps(current).encode("utf-8"))
+            saved_bankroll_results.clear()
+            updated.append(day)
+        except Exception:continue
+    return updated[-1] if updated else None
 
 
 def grade_bankroll_sheet(frame,game_date):
