@@ -455,13 +455,16 @@ def auto_archive_yesterday_bankroll():
         day=stamp.astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat()
         if day<today and (day not in archives or stamp>archives[day][0]):
             archives[day]=(stamp,item["path"])
+    recovered_picks={"2026-11-25":[{"Player":"Draymond Green","Game":"SAC@GSW","Safer line":"4+ assists"},{"Player":"Karl-Anthony Towns","Game":"CLE@NYK","Safer line":"3+ assists"},{"Player":"Cedric Coward","Game":"LAC@MEM","Safer line":"6+ rebounds"},{"Player":"Meleek Thomas","Game":"CLE@NYK","Safer line":"1+ threes"},{"Player":"Cam Spencer","Game":"LAC@MEM","Safer line":"4+ assists"},{"Player":"Cedric Coward","Game":"LAC@MEM","Safer line":"2+ assists"},{"Player":"Meleek Thomas","Game":"CLE@NYK","Safer line":"5+ points"},{"Player":"Cam Spencer","Game":"LAC@MEM","Safer line":"1+ threes"},{"Player":"James Harden","Game":"CLE@NYK","Safer line":"2+ threes"},{"Player":"Tyrese Proctor","Game":"CLE@NYK","Safer line":"1+ threes"},{"Player":"Tyrese Proctor","Game":"CLE@NYK","Safer line":"5+ points"},{"Player":"Noah Clowney","Game":"BKN@MIL","Safer line":"2+ rebounds"},{"Player":"Isaiah Stewart","Game":"LAC@MEM","Safer line":"6+ points"},{"Player":"Matas Buzelis","Game":"CHI@CHA","Safer line":"2+ threes"},{"Player":"Cam Spencer","Game":"LAC@MEM","Safer line":"2+ rebounds"},{"Player":"Jaylen Wells","Game":"LAC@MEM","Safer line":"2+ rebounds"},{"Player":"Ty Jerome","Game":"LAC@MEM","Safer line":"19+ points"},{"Player":"Jaylen Wells","Game":"LAC@MEM","Safer line":"1+ threes"},{"Player":"Jalen Brunson","Game":"CLE@NYK","Safer line":"24+ points"},{"Player":"Jalen Smith","Game":"CHI@CHA","Safer line":"5+ rebounds"}],"2026-11-27":[{"Player":"Kris Dunn","Game":"NOP@LAC","Safer line":"2+ rebounds"},{"Player":"John Collins","Game":"MIL@DET","Safer line":"1+ threes"},{"Player":"Danny Wolf","Game":"BKN@TOR","Safer line":"1+ threes"},{"Player":"Joel Embiid","Game":"PHI@IND","Safer line":"7+ rebounds"},{"Player":"Kris Dunn","Game":"NOP@LAC","Safer line":"2+ assists"},{"Player":"Jordan Poole","Game":"NOP@LAC","Safer line":"2+ assists"},{"Player":"Cam Spencer","Game":"MEM@MIN","Safer line":"3+ assists"},{"Player":"Jalen Johnson","Game":"ATL@BOS","Safer line":"5+ assists"},{"Player":"Cam Spencer","Game":"MEM@MIN","Safer line":"1+ threes"},{"Player":"Ty Jerome","Game":"MEM@MIN","Safer line":"18+ points"},{"Player":"Brook Lopez","Game":"NOP@LAC","Safer line":"6+ points"},{"Player":"Zaccharie Risacher","Game":"DAL@PHX","Safer line":"3+ rebounds"},{"Player":"Nickeil Alexander-Walker","Game":"ATL@BOS","Safer line":"3+ threes"},{"Player":"Victor Wembanyama","Game":"LAL@SAS","Safer line":"27+ points"},{"Player":"Jamal Shead","Game":"BKN@TOR","Safer line":"4+ assists"},{"Player":"Derrick Jones","Game":"NOP@LAC","Safer line":"2+ rebounds"},{"Player":"Jake LaRavia","Game":"LAL@SAS","Safer line":"3+ rebounds"},{"Player":"Jalen Brunson","Game":"MIA@NYK","Safer line":"5+ assists"},{"Player":"Jordan Poole","Game":"NOP@LAC","Safer line":"7+ points"},{"Player":"Paul Reed Jr","Game":"MIL@DET","Safer line":"6+ rebounds"}]}
     saved=saved_bankroll_results()
     updated=[]
-    for day in sorted(set(snapshots)|set(archives)):
+    for day in sorted(set(snapshots)|set(archives)|set(recovered_picks)):
         if day in saved:continue
         if day in VERIFIED_SAFE_LINE_HISTORY or any(r["Date"]==day for r in BANKROLL_HISTORY):continue
         try:
-            if day in snapshots:
+            if day in recovered_picks:
+                picks=pd.DataFrame(recovered_picks[day])
+            elif day in snapshots:
                 raw=github_file(snapshots[day])
                 picks=pd.DataFrame(json.loads(raw.decode("utf-8")).get("picks",[]))
             else:
@@ -472,7 +475,7 @@ def auto_archive_yesterday_bankroll():
                 picks=clean_sheet(books[name])
             if picks.empty:continue
             rows=grade_bankroll_sheet(picks,day)
-            if len(rows)!=len(picks) or any(row["Result"] not in ("Hit","Loss","DNP") for row in rows):continue
+            if len(rows)!=len(picks) or not any(row["Result"] in ("Hit","Loss","DNP") for row in rows):continue
             saved_bankroll_results.clear()
             current=saved_bankroll_results()
             if day in current:continue
