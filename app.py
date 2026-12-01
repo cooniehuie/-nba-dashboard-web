@@ -1930,6 +1930,16 @@ ROBINHOOD_NOV9_BETS=[
 ("Nov 9 · Parlay 1",343,27.1,99.78,6.83,[["E. Mobley","Threes",1],["J. Harden","Threes",2],["A. Wiggins","Threes",2],["N. Alexander-Walker","Threes",2]],"2026-11-09","09:36"),
 ]
 
+ROBINHOOD_NOV30_BETS=[
+("Nov 30 · Parlay 7",6236,1.5,99.99,6.45,[["T. McMillan","Anytime TD",1],["B. Irving","Anytime TD",1],["C. Hubbard","Anytime TD",1],["T. Hurst","Anytime TD",1]],"2026-11-30","13:54"),
+("Nov 30 · Parlay 6",1953,4.8,100,6.26,[["L. Doncic","Threes",3],["I. Joe","Threes",3],["M. Porter Jr.","Threes",3],["K. Irving","Threes",3],["B. Miller","Threes",3],["F. VanVleet","Threes",3]],"2026-11-30","13:06"),
+("Nov 30 · Parlay 5",374,25.4,99.96,4.96,[["L. Doncic","Threes",4],["I. Joe","Threes",3],["M. Porter Jr.","Threes",2],["G. Allen","Threes",1]],"2026-11-30","13:03"),
+("Nov 30 · Parlay 4",1675,5.6,100,6.2,[["L. Doncic","Threes",5],["I. Joe","Threes",4],["G. Allen","Threes",3],["M. Porter Jr.","Threes",2],["D. Acuff Jr.","Threes",1]],"2026-11-30","13:01"),
+("Nov 30 · Parlay 3",2037,4.6,99.96,6.26,[["D. Waller","Anytime TD",1],["K. Gainwell","Anytime TD",1]],"2026-11-30","12:34"),
+("Nov 30 · Parlay 2",241,39.9,99.72,3.56,[["J. Fears","Assists",4],["A. Thompson","Assists",4],["J. Randle","Points",15],["J. McCain","Threes",1],["S. Gilgeous-Alexander","Threes",1]],"2026-11-30","12:30"),
+("Nov 30 · Parlay 1",274,34.96,99.77,3.98,[["G. Allen","Threes",2],["D. Wolf","Threes",1],["I. Joe","Threes",2],["B. Stirtz","Threes",1]],"2026-11-30","12:27"),
+]
+
 ROBINHOOD_NOV27_BETS=[
 ("Nov 27 · Parlay 6",1252,7.5,99.99,6.09,[["L. Doncic","Threes",5],["N. Alexander-Walker","Threes",4],["J. Tatum","Threes",3],["K. Thompson","Threes",2],["D. Wolf","Threes",1]],"2026-11-27","13:18"),
 ("Nov 27 · Parlay 5",334,28.5,99.89,4.7,[["C. Spencer","Threes",1],["J. Shead","Assists",4],["J. Brunson","Assists",4],["J. Collins","Threes",1],["D. Wolf","Threes",1]],"2026-11-27","13:08"),
@@ -2318,14 +2328,14 @@ def show_personal_bets():
     from my_bets_absences import leg_absence_label
     st.title("💸 My Bets · Robinhood")
     from datetime import date
-    available_days=[date(2026,11,27),date(2026,11,26),date(2026,11,25),date(2026,11,23),date(2026,11,22),date(2026,11,21),date(2026,11,20),date(2026,11,19),date(2026,11,18),date(2026,11,17),date(2026,11,16),date(2026,11,15),date(2026,11,14),date(2026,11,13),date(2026,11,12),date(2026,11,11),date(2026,11,10),date(2026,11,9),date(2026,11,8),date(2026,11,7)]
+    available_days=[date(2026,11,30),date(2026,11,27),date(2026,11,26),date(2026,11,25),date(2026,11,23),date(2026,11,22),date(2026,11,21),date(2026,11,20),date(2026,11,19),date(2026,11,18),date(2026,11,17),date(2026,11,16),date(2026,11,15),date(2026,11,14),date(2026,11,13),date(2026,11,12),date(2026,11,11),date(2026,11,10),date(2026,11,9),date(2026,11,8),date(2026,11,7)]
     selected_day=st.selectbox("Bet date",available_days,format_func=lambda d:d.strftime("%B %-d, %Y"),key="my_bets_selected_date")
     st.caption("Daily bet tracking · Historical bets and settlement records are retained separately.")
     imported=imported_bet_rows()
     # Keep original November 7 settlement IDs intact; date selection never overwrites records.
     historical=list(reversed(ROBINHOOD_NOV7_BETS))
     current=list(reversed(ROBINHOOD_NOV8_BETS))
-    dated_bets=(historical if selected_day==date(2026,11,7) else current if selected_day==date(2026,11,8) else list(reversed(ROBINHOOD_NOV9_BETS)) if selected_day==date(2026,11,9) else list(reversed(ROBINHOOD_NOV10_BETS)) if selected_day==date(2026,11,10) else list(reversed(ROBINHOOD_NOV11_BETS)) if selected_day==date(2026,11,11) else list(reversed(ROBINHOOD_NOV12_BETS)) if selected_day==date(2026,11,12) else list(reversed(ROBINHOOD_NOV13_BETS)) if selected_day==date(2026,11,13) else list(reversed(ROBINHOOD_NOV14_BETS)) if selected_day==date(2026,11,14) else list(reversed(ROBINHOOD_NOV15_BETS)) if selected_day==date(2026,11,15) else list(reversed(ROBINHOOD_NOV16_BETS)) if selected_day==date(2026,11,16) else list(reversed(ROBINHOOD_NOV17_BETS)) if selected_day==date(2026,11,17) else list(reversed(ROBINHOOD_NOV18_BETS)) if selected_day==date(2026,11,18) else list(reversed(ROBINHOOD_NOV19_BETS)) if selected_day==date(2026,11,19) else list(reversed(ROBINHOOD_NOV20_BETS)) if selected_day==date(2026,11,20) else list(reversed(ROBINHOOD_NOV21_BETS)) if selected_day==date(2026,11,21) else list(reversed(ROBINHOOD_NOV22_BETS)) if selected_day==date(2026,11,22) else list(reversed(ROBINHOOD_NOV23_BETS)) if selected_day==date(2026,11,23) else list(reversed(ROBINHOOD_NOV25_BETS)) if selected_day==date(2026,11,25) else list(reversed(ROBINHOOD_NOV26_BETS)) if selected_day==date(2026,11,26) else list(reversed(ROBINHOOD_NOV27_BETS)) if selected_day==date(2026,11,27) else [])
+    dated_bets=(historical if selected_day==date(2026,11,7) else current if selected_day==date(2026,11,8) else list(reversed(ROBINHOOD_NOV9_BETS)) if selected_day==date(2026,11,9) else list(reversed(ROBINHOOD_NOV10_BETS)) if selected_day==date(2026,11,10) else list(reversed(ROBINHOOD_NOV11_BETS)) if selected_day==date(2026,11,11) else list(reversed(ROBINHOOD_NOV12_BETS)) if selected_day==date(2026,11,12) else list(reversed(ROBINHOOD_NOV13_BETS)) if selected_day==date(2026,11,13) else list(reversed(ROBINHOOD_NOV14_BETS)) if selected_day==date(2026,11,14) else list(reversed(ROBINHOOD_NOV15_BETS)) if selected_day==date(2026,11,15) else list(reversed(ROBINHOOD_NOV16_BETS)) if selected_day==date(2026,11,16) else list(reversed(ROBINHOOD_NOV17_BETS)) if selected_day==date(2026,11,17) else list(reversed(ROBINHOOD_NOV18_BETS)) if selected_day==date(2026,11,18) else list(reversed(ROBINHOOD_NOV19_BETS)) if selected_day==date(2026,11,19) else list(reversed(ROBINHOOD_NOV20_BETS)) if selected_day==date(2026,11,20) else list(reversed(ROBINHOOD_NOV21_BETS)) if selected_day==date(2026,11,21) else list(reversed(ROBINHOOD_NOV22_BETS)) if selected_day==date(2026,11,22) else list(reversed(ROBINHOOD_NOV23_BETS)) if selected_day==date(2026,11,23) else list(reversed(ROBINHOOD_NOV25_BETS)) if selected_day==date(2026,11,25) else list(reversed(ROBINHOOD_NOV26_BETS)) if selected_day==date(2026,11,26) else list(reversed(ROBINHOOD_NOV27_BETS)) if selected_day==date(2026,11,27) else list(reversed(ROBINHOOD_NOV30_BETS)) if selected_day==date(2026,11,30) else [])
     all_bets=[(name,qty,price,legs) for name,qty,price,cost,fees,legs,*_ in dated_bets]
     for i,item in enumerate(imported,1):
         if str(item.get("date",""))==selected_day.isoformat():
