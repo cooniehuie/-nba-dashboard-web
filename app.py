@@ -1938,7 +1938,7 @@ ROBINHOOD_NOV30_BETS=[
 ("Nov 30 · Parlay 5",374,25.4,99.96,4.96,[["L. Doncic","Threes",4],["I. Joe","Threes",3],["M. Porter Jr.","Threes",2],["G. Allen","Threes",1]],"2026-11-30","13:03"),
 ("Nov 30 · Parlay 4",1675,5.6,100,6.2,[["L. Doncic","Threes",5],["I. Joe","Threes",4],["G. Allen","Threes",3],["M. Porter Jr.","Threes",2],["D. Acuff Jr.","Threes",1]],"2026-11-30","13:01"),
 ("Nov 30 · Parlay 3",2037,4.6,99.96,6.26,[["D. Waller","Anytime TD",1],["K. Gainwell","Anytime TD",1]],"2026-11-30","12:34"),
-("Nov 30 · Parlay 2",241,39.9,99.72,3.56,[["J. Fears","Assists",4],["A. Thompson","Assists",4],["J. Randle","Points",15],["J. McCain","Threes",1],["S. Gilgeous-Alexander","Threes",1]],"2026-11-30","12:30"),
+("Nov 30 · Parlay 2",241,39.9,99.72,3.56,[["J. Fears","Assists",4],["Ausar Thompson","Assists",4],["J. Randle","Points",15],["J. McCain","Threes",1],["S. Gilgeous-Alexander","Threes",1]],"2026-11-30","12:30"),
 ("Nov 30 · Parlay 1",274,34.96,99.77,3.98,[["G. Allen","Threes",2],["D. Wolf","Threes",1],["I. Joe","Threes",2],["B. Stirtz","Threes",1]],"2026-11-30","12:27"),
 ]
 
