@@ -1931,6 +1931,8 @@ ROBINHOOD_NOV9_BETS=[
 ]
 
 ROBINHOOD_NOV30_BETS=[
+("Nov 30 · Parlay 9",1341,7.0,99.99,6.12,[["B. Irving","Rush yds",80],["C. Godwin","Receptions",2],["E. Egbuka","Receptions",2],["T. Tremble","Rec yds",10],["C. Hubbard","Rush+Rec yds",80],["T. McMillan","Rec yds",50]],"2026-11-30","16:37"),
+("Nov 30 · Parlay 8",1219,7.7,99.94,6.08,[["T. McMillan","Rec yds",50],["J. Coker","Receptions",3],["T. Hurst","Rec yds",20],["C. Godwin","Receptions",3],["B. Irving","Rush+Rec yds",90]],"2026-11-30","16:24"),
 ("Nov 30 · Parlay 7",6236,1.5,99.99,6.45,[["T. McMillan","Anytime TD",1],["B. Irving","Anytime TD",1],["C. Hubbard","Anytime TD",1],["T. Hurst","Anytime TD",1]],"2026-11-30","13:54"),
 ("Nov 30 · Parlay 6",1953,4.8,100,6.26,[["L. Doncic","Threes",3],["I. Joe","Threes",3],["M. Porter Jr.","Threes",3],["K. Irving","Threes",3],["B. Miller","Threes",3],["F. VanVleet","Threes",3]],"2026-11-30","13:06"),
 ("Nov 30 · Parlay 5",374,25.4,99.96,4.96,[["L. Doncic","Threes",4],["I. Joe","Threes",3],["M. Porter Jr.","Threes",2],["G. Allen","Threes",1]],"2026-11-30","13:03"),
