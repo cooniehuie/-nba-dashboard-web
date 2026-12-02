@@ -157,11 +157,11 @@ def _candidate_diagnostics(df):
     return report
 
 def _candidates(df, *, reference_only=False):
-    """Parse independent projections; production uses only All Player Props Reference line."""
+    """Parse independent projections from All Player Props only.\n\n    Accept both legacy ``Reference line`` and newer ``Line`` workbook headers.\n    A Bankroll Builder safe/alternate line is never a fallback here.\n    """
     if df is None or df.empty:return pd.DataFrame()
     p=_col(df,"Player","Player name")
     m=_col(df,"Market","Stat","Stat type","Prop type","Prop","Category")
-    line=_col(df,"Reference line") if reference_only else _col(df,"Safer line","Safe line","Safe alternate line")
+    line=_col(df,"Reference line","Line") if reference_only else _col(df,"Safer line","Safe line","Safe alternate line")
     game=_col(df,"Game","Matchup")
     projection=_col(df,"Model projection","Sam projection","Projection")
     avg_col=_col(df,"Last 3 avg","Last 3 average")
@@ -189,7 +189,7 @@ def _candidates(df, *, reference_only=False):
         recent_hits=sum(v>=target for v in valid) if recent_complete else None
         sam=_num(r[projection]) if projection else None
         rows.append({"Player":name,"Market":market,"Safe line":target,
-                     "Line source":"All Player Props · Reference line" if reference_only else "Safe line",
+                     "Line source":("All Player Props · "+str(line)) if reference_only else "Safe line",
                      "Game":str(r[game]) if game else "Unknown",
                      "Sam projection":sam,"Huie baseline":baseline,
                      "Recent hits":recent_hits,"Games":len(valid),
@@ -443,11 +443,11 @@ def render(all_props):
     st.title("🧪 Smart Parlay Builder & Huie's Model Lab")
     st.caption("All Player Props only · Sam's model versus Huie's independent model · both must exceed the same Reference line. No bets are placed.")
     if all_props is None or all_props.empty:
-        st.info("Today's All Player Props sheet is missing. Upload a workbook containing Player, Market, Reference line and Model projection.")
+        st.info("Today's All Player Props sheet is missing. Upload a workbook containing Player, Market, Line (or Reference line) and Model projection.")
         return
     data=_candidates(all_props,reference_only=True)
     if data.empty:
-        st.warning("No usable All Player Props rows contain a player, recognized stat market and numeric Reference line. Bankroll Builder safe lines are not used.")
+        st.warning("No usable All Player Props rows contain a player, recognized stat market and numeric Line / Reference line. Bankroll Builder safe lines are not used.")
         st.caption("Available All Player Props columns: "+", ".join(map(str,all_props.columns)))
         st.dataframe(pd.DataFrame([{"Check":k,"Rows":v} for k,v in _candidate_diagnostics(all_props).items()]),use_container_width=True,hide_index=True)
         return
@@ -458,7 +458,7 @@ def render(all_props):
     missing_history=data["Games"].lt(3).any()
     with st.expander("All Player Props · data coverage",expanded=bool(missing_sam)):
         st.dataframe(pd.DataFrame([{"Check":k,"Rows":v} for k,v in _candidate_diagnostics(all_props).items()]),use_container_width=True,hide_index=True)
-        st.caption("Reference lines come exclusively from All Player Props. Historical n/a entries are not game results, and reference lines are not Sam projections.")
+        st.caption("Line / Reference line comes exclusively from All Player Props; Bankroll Builder safe lines are never substituted. Historical n/a entries are not game results, and lines are not Sam projections.")
     if missing_sam:
         st.warning("All Player Props has no numeric Sam model projections for these rows. No player can qualify until the Model projection column contains real numbers.")
     if missing_history:
