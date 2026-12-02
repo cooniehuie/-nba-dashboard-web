@@ -1931,6 +1931,9 @@ ROBINHOOD_NOV9_BETS=[
 ]
 
 ROBINHOOD_DEC1_BETS=[
+("Dec 1 · Parlay 10",1269,7.4,100,6.09,[["J. Morant","Points",15],["J. Holiday","Points",10],["T. Shannon Jr.","Points",10],["J. Kuminga","Points",10],["A. Dosunmu","Points",15],["J. Morant","Assists",6],["D. Clingan","Rebounds",10],["D. Avdija","Points",20]],"2026-12-01","20:09"),
+("Dec 1 · Parlay 9",1189,7.9,99.99,6.06,[["B. Sensabaugh","Threes",2],["C. Bassey","Points",10],["D. Peterson","Points",15],["J. Nurkic","Assists",4],["J. Nurkic","Rebounds",6],["K. George","Points",20],["A. Bailey","Points",10]],"2026-12-01","19:08"),
+("Dec 1 · Parlay 8",1401,6.7,100,6.13,[["J. Nurkic","Points",10],["J. Nurkic","Rebounds",10],["J. Nurkic","Assists",10]],"2026-12-01","18:55"),
 ("Dec 1 · Parlay 7",1248,7.9,104.96,6.37,[["A. Nesmith","Rebounds",4],["J. Brunson","Threes",3],["C. Coward","Points",15],["D. Mitchell","Points",25],["O. Anunoby","Rebounds",4]],"2026-12-01","15:56"),
 ("Dec 1 · Parlay 6",225,42.9,99.88,3.36,[["N. Alexander-Walker","Threes",2],["B. Hield","Threes",2],["J. Goodwin","Threes",1],["D. Mitchell","Threes",1],["J. Harden","Threes",1]],"2026-12-01","13:57"),
 ("Dec 1 · Parlay 5",1489,6.3,99.96,6.15,[["J. Goodwin","Threes",2],["M. Thomas","Threes",2],["N. Alexander-Walker","Threes",4],["B. Hield","Threes",3]],"2026-12-01","13:55"),
