@@ -1931,6 +1931,12 @@ ROBINHOOD_NOV9_BETS=[
 ]
 
 ROBINHOOD_DEC2_BETS=[
+("Dec 2 · Parlay 12",1736,5.4,99.96,6.22,[["T. Silva","Threes",4],["A. Reaves","Threes",3],["G. Allen","Threes",2],["N. Clowney","Threes",1]],"2026-12-02","15:23"),
+("Dec 2 · Parlay 11",2037,4.6,99.96,6.26,[["D. Robinson","Threes",4],["D. Bane","Threes",4],["M. Porter Jr.","Threes",4]],"2026-12-02","15:20"),
+("Dec 2 · Parlay 10",1269,7.4,100,6.09,[["D. Robinson","Threes",3],["D. Bane","Threes",3],["M. Porter Jr.","Threes",3],["T. Silva","Threes",3],["L. Doncic","Threes",3]],"2026-12-02","15:18"),
+("Dec 2 · Parlay 9",1422,6.6,100,6.15,[["K. Towns","Assists",4],["A. Reaves","Threes",2],["A. Mara","Assists",2],["J. Wells","Rebounds",4],["V. Edgecombe","Assists",4]],"2026-12-02","15:10"),
+("Dec 2 · Parlay 8",444,21.3,99.79,5.22,[["J. Fears","Rebounds",4],["J. Fears","Assists",4],["A. Dosunmu","Assists",4],["A. Dosunmu","Rebounds",4]],"2026-12-02","15:05"),
+("Dec 2 · Parlay 7",4925,1.9,100,6.43,[["J. Fears","Rebounds",6],["J. Fears","Assists",6],["A. Dosunmu","Rebounds",6],["A. Dosunmu","Assists",6]],"2026-12-02","15:04"),
 ("Dec 2 · Parlay 6",324,29.4,99.84,4.58,[["C. Coward","Rebounds",6],["A. Mara","Rebounds",4],["K. Towns","Rebounds",10],["J. Johnson","Assists",4],["A. Black","Assists",2],["K. Towns","Assists",2],["Y. Missi","Rebounds",4]],"2026-12-02","14:57","aec971b5-3a47-4699-bf46-f942fcac8c6f"),
 ("Dec 2 · Parlay 5",393,24.1,99.75,5.04,[["D. Wolf","Threes",1],["D. Robinson","Threes",2],["V. Wembanyama","Points",25],["C. Spencer","Points",5],["D. Sabonis","Rebounds",10]],"2026-12-02","14:54","a99f9de4-0d14-4273-bae6-e81de0e7eb24"),
 ("Dec 2 · Parlay 4",673,14,99.9,5.68,[["L. Doncic","Rebounds",6],["D. Acuff Jr.","Points",25],["K. Irving","Points",20],["P. Pritchard","Threes",2]],"2026-12-02","14:43"),
