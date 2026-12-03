@@ -2881,14 +2881,15 @@ if source is None and storage_ready:
 if source is None:
     default=Path("sample_nba_workbook.xlsx")
     if default.exists():source=default.read_bytes()
+# Saved wagers and performance history do not require a current projections workbook.
 if source is None:
-    st.title("🏀 Huie's Degen Center")
-    st.info("Upload your NBA projections Excel workbook using the sidebar to load the dashboard.")
-    st.stop()
-try:raw_sheets=load_workbook(source)
-except Exception as exc:
-    st.error(f"Could not read Excel workbook: {exc}")
-    st.stop()
+    raw_sheets={}
+    st.sidebar.info("No current NBA workbook. Saved bet and performance history remains available.")
+else:
+    try:raw_sheets=load_workbook(source)
+    except Exception as exc:
+        raw_sheets={}
+        st.sidebar.warning("Current workbook could not be read; saved performance history remains available.")
 sheets={name:clean_sheet(df) for name,df in raw_sheets.items()}
 names=list(sheets)
 def find_sheet(*terms):
